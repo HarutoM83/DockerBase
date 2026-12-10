@@ -11,5 +11,5 @@ $username = 'data_user';
 $password = 'data';
 
 // 接続先のデータベース名
-$database = 'lecture_db';
+$database = 'main_db';
 ?>
