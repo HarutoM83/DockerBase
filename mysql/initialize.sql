@@ -209,6 +209,13 @@ CREATE TABLE IF NOT EXISTS items(
     item_name VARCHAR(255)
 );
 
+DROP TABLE IF EXISTS user_items;
+CREATE TABLE IF NOT EXISTS user_items (
+    user_item_id INT PRIMARY KEY AUTO_INCREMENT, 
+    user_id INT NOT NULL,
+    item_id INT NOT NULL
+);
+
 DROP TABLE IF EXISTS gacha_items;
 CREATE TABLE IF NOT EXISTS gacha_items(
     gacha__id INT,

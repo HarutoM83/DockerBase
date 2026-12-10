@@ -11,15 +11,15 @@ try {
     // ユーザー選択処理
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['select_user'])) {
         $userId = $_POST['user_id'];
-        $stmt = $pdo->prepare("SELECT user_name FROM users WHERE user_id = :user_id");
-        $stmt->bindParam(':user_id', $userId, PDO::PARAM_INT);
+        $stmt = $pdo->prepare("SELECT name FROM users WHERE id = :id");
+        $stmt->bindParam(':id', $userId, PDO::PARAM_INT);
         $stmt->execute();
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($user) {
-            $_SESSION['user_id'] = $userId;
-            $_SESSION['user_name'] = $user['user_name'];
-            $message = "ユーザー「" . htmlspecialchars($user['user_name']) . "」でログインしました。";
+            $_SESSION['id'] = $userId;
+            $_SESSION['name'] = $user['name'];
+            $message = "ユーザー「" . htmlspecialchars($user['name']) . "」でログインしました。";
         } else {
             $message = "ユーザーの選択に失敗しました。";
         }
@@ -35,7 +35,7 @@ try {
     }
 
     // ユーザー一覧を取得
-    $stmt = $pdo->query("SELECT user_id, user_name FROM users ORDER BY user_id");
+    $stmt = $pdo->query("SELECT id, name FROM users ORDER BY id");
     $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 } catch (PDOException $e) {

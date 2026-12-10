@@ -5,14 +5,14 @@ require_once 'common.php';
 $message = '';
 
 // ユーザー作成フォームが送信された場合の処理
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create_user']) && !empty($_POST['user_name'])) {
-    $userName = $_POST['user_name'];
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create_user']) && !empty($_POST['name'])) {
+    $userName = $_POST['name'];
     try {
         $pdo = getDb();
 
-        $sql = "INSERT INTO users (user_name) VALUES (:user_name)";
+        $sql = "INSERT INTO users (name) VALUES (:name)";
         $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':user_name', $userName, PDO::PARAM_STR);
+        $stmt->bindParam(':name', $userName, PDO::PARAM_STR);
         $stmt->execute();
 
         $message = "新しいユーザー「" . htmlspecialchars($userName) . "」を作成しました。";
