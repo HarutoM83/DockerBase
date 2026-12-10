@@ -1,22 +1,22 @@
 <?php
-// 1. データベース接続設定ファイルをインクルード
+// データベース接続設定ファイルをインクルード
 require_once 'common.php';
 
 // ログインしていない場合は処理を中断
-if (empty($_SESSION['user_id'])) {
+if (empty($_SESSION['id'])) {
     $title = 'エラー';
     require_once 'header.php';
     echo "<h1>エラー</h1><p>アイテムを強化するには、まず<a href='select_user.php'>ユーザーを選択</a>してください。</p>";
     require_once 'footer.php';
     exit;
 }
-$current_user_id = $_SESSION['user_id'];
+$current_user_id = $_SESSION['id'];
 
 try {
     // PDO接続の確立
     $pdo = getDb();
 
-    // 2. 2枚以上所持しているアイテムを取得するSQLクエリ
+    // 2枚以上の所持アイテムを取得するSQLクエリ
     // user_items から item_id ごとにカウントし、2個以上のものに絞り込み
     $sql = "
         SELECT
@@ -37,7 +37,7 @@ try {
             i.item_id DESC
     ";
 
-    // 3. プリペアドステートメントの実行
+    // プリペアドステートメントの実行
     $stmt = $pdo->prepare($sql);
     $stmt->bindParam(':user_id', $current_user_id, PDO::PARAM_INT);
     $stmt->execute();

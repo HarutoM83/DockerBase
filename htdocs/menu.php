@@ -32,7 +32,7 @@ require_once 'header.php';
         <p style="background-color: #f0f0f0; padding: 10px; border-left: 5px solid #007bff;"><?php echo $message; ?></p>
     <?php endif; ?>
     <form action="menu.php" method="post">
-        <input type="text" name="user_name" placeholder="新しいユーザー名" required>
+        <input type="text" name="name" placeholder="新しいユーザー名" required>
         <button type="submit" name="create_user">作成</button>
     </form>
 </div>

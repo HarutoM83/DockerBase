@@ -10,7 +10,7 @@ try {
 
     // ユーザー選択処理
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['select_user'])) {
-        $userId = $_POST['user_id'];
+        $userId = $_POST['id'];
         $stmt = $pdo->prepare("SELECT name FROM users WHERE id = :id");
         $stmt->bindParam(':id', $userId, PDO::PARAM_INT);
         $stmt->execute();
@@ -68,11 +68,11 @@ require_once 'header.php';
         <?php else: ?>
             <?php foreach ($users as $user): ?>
                 <tr>
-                    <td style="text-align: right;"><?php echo htmlspecialchars($user['user_id'], ENT_QUOTES, 'UTF-8'); ?></td>
-                    <td><?php echo htmlspecialchars($user['user_name'], ENT_QUOTES, 'UTF-8'); ?></td>
+                    <td style="text-align: right;"><?php echo htmlspecialchars($user['id'], ENT_QUOTES, 'UTF-8'); ?></td>
+                    <td><?php echo htmlspecialchars($user['name'], ENT_QUOTES, 'UTF-8'); ?></td>
                     <td style="text-align: center;">
                         <form action="select_user.php" method="post" style="margin: 0;">
-                            <input type="hidden" name="user_id" value="<?php echo htmlspecialchars($user['user_id'], ENT_QUOTES, 'UTF-8'); ?>">
+                            <input type="hidden" name="id" value="<?php echo htmlspecialchars($user['id'], ENT_QUOTES, 'UTF-8'); ?>">
                             <button type="submit" name="select_user">このユーザーを使用する</button>
                         </form>
                     </td>
