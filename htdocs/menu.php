@@ -5,7 +5,7 @@ require_once 'common.php';
 $message = '';
 
 // ユーザー作成フォームが送信された場合の処理
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create_user']) && !empty($_POST['user_name'])) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create_user']) && !empty($_POST['name'])) {
     $userName = $_POST['name'];
     try {
         $pdo = getDb();
@@ -32,7 +32,7 @@ require_once 'header.php';
         <p style="background-color: #f0f0f0; padding: 10px; border-left: 5px solid #007bff;"><?php echo $message; ?></p>
     <?php endif; ?>
     <form action="menu.php" method="post">
-        <input type="text" name="user_name" placeholder="新しいユーザー名" required>
+        <input type="text" name="name" placeholder="新しいユーザー名" required>
         <button type="submit" name="create_user">作成</button>
     </form>
 </div>

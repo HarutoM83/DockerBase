@@ -40,8 +40,8 @@ if (session_status() === PHP_SESSION_NONE) {
 </head>
 <body>
     <div class="header-info">
-        <?php if (isset($_SESSION['user_id'])): ?>
-            ログイン中: <strong><?php echo htmlspecialchars($_SESSION['user_name'], ENT_QUOTES, 'UTF-8'); ?></strong> (ID: <?php echo htmlspecialchars($_SESSION['user_id'], ENT_QUOTES, 'UTF-8'); ?>)
+        <?php if (isset($_SESSION['id'])): ?>
+            ログイン中: <strong><?php echo htmlspecialchars($_SESSION['name'], ENT_QUOTES, 'UTF-8'); ?></strong> (ID: <?php echo htmlspecialchars($_SESSION['id'], ENT_QUOTES, 'UTF-8'); ?>)
             <a href="/menu.php" style="margin-left: 15px;">メニューへ戻る</a>
             <form action="/select_user.php" method="post" style="display: inline; margin-left: 15px;">
                 <button type="submit" name="logout">ログアウト</button>
