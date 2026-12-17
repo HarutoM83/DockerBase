@@ -17,7 +17,7 @@ try {
     $pdo->beginTransaction(); // トランザクション開始
 
     // データの取得
-    $stmt = $pdo->query("SELECT gi.item_id, gi.weight, it.item_name, it.item_image FROM gacha_items gi left outer join items it on gi.item_id = it.item_id where gacha_id = 1");
+    $stmt = $pdo->query("SELECT gi.item_id, gi.weight, it.item_name FROM gacha_items gi left outer join items it on gi.item_id = it.item_id where gacha_id = 1");
     $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     // weghtの合計

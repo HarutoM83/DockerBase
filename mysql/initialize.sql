@@ -161,6 +161,7 @@ group by level_map
 ;
 
 
+
 DROP DATABASE IF EXISTS main_db;
 CREATE DATABASE IF NOT EXISTS main_db;
 
@@ -218,7 +219,7 @@ CREATE TABLE IF NOT EXISTS user_items (
 
 DROP TABLE IF EXISTS gacha_items;
 CREATE TABLE IF NOT EXISTS gacha_items(
-    gacha__id INT,
+    gacha_id INT,
     item_id INT,
     weight INT
 );
@@ -231,3 +232,13 @@ CREATE TABLE IF NOT EXISTS gacha_history(
     item_id INT
 );
 
+DROP TABLE IF EXISTS user_gacha_histories;
+CREATE TABLE IF NOT EXISTS user_gacha_histories (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    history_id INT,
+    gacha_id INT,
+    item_id INT,
+    user_id INT,
+    INDEX idx_user_gacha (user_id, gacha_id),
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
