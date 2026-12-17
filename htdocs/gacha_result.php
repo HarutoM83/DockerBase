@@ -59,7 +59,7 @@ try {
         // アイテム情報
         echo $v['item_id'] . " : " . $v['item_name'] . "<br>";
         // 画像表示
-        echo "<img src='/resource/" . htmlspecialchars($v['item_image'], ENT_QUOTES, 'UTF-8') . "' height='80'>";
+        //echo "<img src='/resource/" . htmlspecialchars($v['item_image'], ENT_QUOTES, 'UTF-8') . "' height='80'>";
         echo "<br>";
 
         // user_gacha_historiesに登録
